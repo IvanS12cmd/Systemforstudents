@@ -1,4 +1,3 @@
-import java.util.ArrayList;
 import java.util.List;
 
 public class Student {
@@ -14,7 +13,6 @@ public class Student {
         this.grades = grades;
     }
 
-    // Гетъри и Сетъри
     public String getFacultyNumber() { return facultyNumber; }
     public void setFacultyNumber(String facultyNumber) { this.facultyNumber = facultyNumber; }
 
@@ -27,8 +25,15 @@ public class Student {
     public List<Double> getGrades() { return grades; }
     public void setGrades(List<Double> grades) { this.grades = grades; }
 
-    // TODO: Трябва да сложа автоматичното изчисляване на GPA (Средната оценка)
+    // Автоматично изчисляване на среден успех (GPA)
     public double getGPA() {
-        return 0.0;
+        if (grades == null || grades.isEmpty()) {
+            return 0.0;
+        }
+        double sum = 0;
+        for (double grade : grades) {
+            sum += grade;
+        }
+        return sum / grades.size();
     }
 }
